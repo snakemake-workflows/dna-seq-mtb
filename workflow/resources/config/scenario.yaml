@@ -41,13 +41,14 @@ species:
       Y: 0
   genome-size: 3.5e9
 
+# problematic FFPE substitutions derived from Dobrovic et al. 2015 (https://doi.org/10.1373/clinchem.2014.223040)
 expressions:
   ?if is_tumor_ffpe:
-    is_tumor_ffpe_artifact: ?f"(C>T | G>A) & tumor:]0.0,{ffpe_threshold()}["
+    is_tumor_ffpe_artifact: ?f"(C>T | G>A | C>A | G>T | A>T | G>C) & tumor:]0.0,{ffpe_threshold()}["
   ?else:
     is_tumor_ffpe_artifact: "false"
   ?if is_normal_ffpe:
-    is_normal_ffpe_artifact: ?f"(C>T | G>A) & normal:]0.0,0.05["
+    is_normal_ffpe_artifact: ?f"(C>T | G>A | C>A | G>T | A>T | G>C) & normal:]0.0,0.05["
   ?elif True: # work around yte issue (duplicate else keys)
     is_normal_ffpe_artifact: "false"
   
@@ -75,9 +76,11 @@ expressions:
 
   events:
     ?if is_tumor_ffpe:
-      tumor_ffpe_artifact: "$is_tumor_ffpe_artifact"
+      tumor_ffpe_artifact: "$is_tumor_ffpe_artifact & normal:0.0"
     ?if is_normal_ffpe:
-      normal_ffpe_artifact: "$is_normal_ffpe_artifact"
+      normal_ffpe_artifact: "$is_normal_ffpe_artifact & tumor:0.0"
+    ?if is_tumor_ffpe and is_normal_ffpe:
+      tumor_normal_ffpe_artifact: $is_tumor_ffpe_artifact & $is_normal_ffpe_artifact
     somatic_tumor_high: "tumor:[0.1,1.0] & !$is_tumor_ffpe_artifact & (normal:0.0 | $is_normal_ffpe_artifact)"
     somatic_tumor_low: "tumor:]0.0,0.1[ & !$is_tumor_ffpe_artifact & normal:0.0"
     somatic_normal_or_ctc: "(normal:]0.0,0.5[ | normal:]0.5,1.0[) & tumor:[0.0,1.0] & !$is_normal_ffpe_artifact"
