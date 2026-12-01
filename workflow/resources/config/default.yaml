@@ -9,6 +9,9 @@ __definitions__:
           events.append("ffpe_artifact")
         return events
   - |
+    def get_artifact_events():
+        return ["tumor_ffpe_artifact", "normal_ffpe_artifact", "tumor_normal_ffpe_artifact"]
+  - |
     def get_description(event_type):
         if event_type == "somatic_or_germline":
           return "somatic or germline variants"
@@ -184,6 +187,7 @@ calling:
       present_variants:
         types: ["fusions"]
         varlociraptor: ["somatic_tumor_high", "somatic_tumor_low", "germline"]
+        as_artifact: ?get_artifact_events()
         desc: Present fusions
         labels:
           callset: present
@@ -193,6 +197,7 @@ calling:
         ?f"{event_type}_likely_high_relevance":
           types: ["variants"]
           varlociraptor: ?get_events(event_type)
+          as_artifact: ?get_artifact_events()
           filter:
             - cancer_relevant
             - cancer_genes
@@ -212,6 +217,7 @@ calling:
         ?f"{event_type}_impact_moderate_novel":
           types: ["variants"]
           varlociraptor: ?get_events(event_type)
+          as_artifact: ?get_artifact_events()
           filter:
             - af_highly_relevant
             - impact_moderate
@@ -231,6 +237,7 @@ calling:
         ?f"{event_type}_impact_high_novel":
           types: ["variants"]
           varlociraptor: ?get_events(event_type)
+          as_artifact: ?get_artifact_events()
           filter:
             - af_highly_relevant
             - impact_high
@@ -250,6 +257,7 @@ calling:
         ?f"{event_type}_pathogenic_risk_factor_drug_response":
           types: ["variants"]
           varlociraptor: ?get_events(event_type, include_ffpe=True)
+          as_artifact: ?get_artifact_events()
           filter:
             - pathogenic_risk_factor_drug_response
             - revel_malign
@@ -269,6 +277,7 @@ calling:
         ?f"{event_type}_potentially_pathogenic_risk_factor_drug_response":
           types: ["variants"]
           varlociraptor: ?get_events(event_type, include_ffpe=True)
+          as_artifact: ?get_artifact_events()
           filter:
             - potentially_pathogenic
             - af_highly_relevant
@@ -287,6 +296,7 @@ calling:
         ?f"{event_type}_splice_variants":
           types: ["variants"]
           varlociraptor: ?get_events(event_type)
+          as_artifact: ?get_artifact_events()
           filter:
             - af_highly_relevant
             - splice_mutation
@@ -305,6 +315,7 @@ calling:
         ?f"{event_type}_cancer_genes":
           types: ["variants"]
           varlociraptor: ?get_events(event_type)
+          as_artifact: ?get_artifact_events()
           filter:
             - af_highly_relevant
             - cancer_relevant
@@ -322,6 +333,7 @@ calling:
         ?f"{event_type}_drugable_genes":
           types: ["variants"]
           varlociraptor: ?get_events(event_type)
+          as_artifact: ?get_artifact_events()
           filter:
             - cancer_relevant
             - drugable_genes
@@ -339,6 +351,7 @@ calling:
         ?f"{event_type}_pi3k_pathway":
           types: ["variants"]
           varlociraptor: ?get_events(event_type)
+          as_artifact: ?get_artifact_events()
           filter:
             - af_highly_relevant
             - cancer_relevant
@@ -357,6 +370,7 @@ calling:
         ?f"{event_type}_raf_pathway":
           types: ["variants"]
           varlociraptor: ?get_events(event_type)
+          as_artifact: ?get_artifact_events()
           filter:
             - af_highly_relevant
             - cancer_relevant
@@ -375,6 +389,7 @@ calling:
         ?f"{event_type}_cell_cycle":
           types: ["variants"]
           varlociraptor: ?get_events(event_type)
+          as_artifact: ?get_artifact_events()
           filter:
             - af_highly_relevant
             - cancer_relevant
@@ -393,6 +408,7 @@ calling:
         ?f"{event_type}_dna_damage_response":
           types: ["variants"]
           varlociraptor: ?get_events(event_type)
+          as_artifact: ?get_artifact_events()
           filter:
             - af_highly_relevant
             - cancer_relevant
@@ -411,6 +427,7 @@ calling:
         ?f"{event_type}_g1_topart":
           types: ["variants"]
           varlociraptor: ?get_events(event_type)
+          as_artifact: ?get_artifact_events()
           filter:
             - af_highly_relevant
             - cancer_relevant
@@ -429,6 +446,7 @@ calling:
         ?f"{event_type}_tyrosine_kinases":
           types: ["variants"]
           varlociraptor: ?get_events(event_type)
+          as_artifact: ?get_artifact_events()
           filter:
             - af_highly_relevant
             - cancer_relevant
