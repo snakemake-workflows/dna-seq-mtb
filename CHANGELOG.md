@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.15.0](https://www.github.com/snakemake-workflows/dna-seq-mtb/compare/v1.14.3...v1.15.0) (2026-12-02)
+
+
+### Features
+
+* update cancer genes list with additional candidates from human genetics ([#87](https://www.github.com/snakemake-workflows/dna-seq-mtb/issues/87)) ([a17301e](https://www.github.com/snakemake-workflows/dna-seq-mtb/commit/a17301e749b1518e86a37a7e91333012bc7f8b63))
+
+
+### Bug Fixes
+
+* also handle normal ffpe samples ([#89](https://www.github.com/snakemake-workflows/dna-seq-mtb/issues/89)) ([ecc0273](https://www.github.com/snakemake-workflows/dna-seq-mtb/commit/ecc02735f9744a7e08bfba1ecb4dfa4d72eee0cf))
+* register ffpe events as artifacts, use latest Varlociraptor ([#90](https://www.github.com/snakemake-workflows/dna-seq-mtb/issues/90)) ([f3a2422](https://www.github.com/snakemake-workflows/dna-seq-mtb/commit/f3a2422b550296bc0f7b617c6c3a17382c632986))
+
 ### [1.14.3](https://www.github.com/snakemake-workflows/dna-seq-mtb/compare/v1.14.2...v1.14.3) (2026-10-19)
 
 
