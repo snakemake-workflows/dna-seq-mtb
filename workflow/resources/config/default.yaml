@@ -9,6 +9,9 @@ __definitions__:
           events.append("ffpe_artifact")
         return events
   - |
+    def get_artifact_events():
+        return ["tumor_ffpe_artifact", "normal_ffpe_artifact", "tumor_normal_ffpe_artifact"]
+  - |
     def get_description(event_type):
         if event_type == "somatic_or_germline":
           return "somatic or germline variants"
